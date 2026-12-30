@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Mini-boutique
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Une petite boutique en ligne avec catalogue, panier, recherche et filtre,
+réalisée avec React et TypeScript.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison des deux ateliers
+
+**1. Appels à afficherPanier() et afficherCatalogue()**
+Atelier 1 :je devais appeler ces fonctions moi-même, plusieurs fois,
+après chaque changement. Dans l'atelier 2, je ne les écris jamais (0 fois) :
+quand un état change, React met la page à jour tout seul. 
+
+**2. Fichiers identiques**
+types.ts, catalogue.ts, outils.ts et panier.ts, parce qu'ils contiennent
+les données et les calculs, sans rien qui touche à l'affichage.On peut donc
+les réutiliser avec ou sans React.
+
+**3. Un avantage et une difficulté**
+Avantage : react facilte le travail de maniere explicite ...
+Difficulté : Tres difficile pour un debutant surtout avec les props etas et composants j'ai galere la dessus...
